@@ -1,0 +1,70 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, Zap } from "lucide-react";
+import { brands } from "@/data/products";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+const Index = () => {
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <Header />
+
+      {/* Hero */}
+      <section className="relative flex flex-col items-center justify-center overflow-hidden px-4 py-32">
+        <div
+          className="absolute inset-0 opacity-30"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 0%, hsl(160 100% 50% / 0.15), transparent 60%), radial-gradient(ellipse at 80% 80%, hsl(280 100% 65% / 0.1), transparent 50%)",
+          }}
+        />
+        <div className="relative z-10 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary">
+            <Zap className="h-3 w-3" /> Premium Disposable Vapes
+          </div>
+          <h1 className="text-5xl font-bold leading-tight tracking-tight md:text-7xl">
+            <span className="text-primary">CLOUD</span>NINE
+          </h1>
+          <p className="mx-auto mt-4 max-w-lg text-lg text-muted-foreground">
+            Ireland's finest selection of disposable vapes. All your favourite brands, delivered.
+          </p>
+          <Link
+            to="/shop"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
+          >
+            Shop All <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Brands */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-16">
+        <h2 className="mb-8 text-center text-2xl font-bold">Featured Brands</h2>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+          {brands.map((brand) => (
+            <Link
+              key={brand.id}
+              to={`/shop?brand=${brand.id}`}
+              className="group flex flex-col items-center justify-center rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/50 hover:shadow-lg"
+            >
+              <div
+                className="mb-2 flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold"
+                style={{
+                  background: `hsl(${brand.color} / 0.15)`,
+                  color: `hsl(${brand.color})`,
+                }}
+              >
+                {brand.name[0]}
+              </div>
+              <span className="text-sm font-medium text-foreground">{brand.name}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Index;
